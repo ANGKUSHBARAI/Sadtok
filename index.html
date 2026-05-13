@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SadTok</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:black;
+    color:white;
+    overflow:hidden;
+}
+
+/* LOGIN PAGE */
+
+#loginPage{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#111827);
+}
+
+.login-box{
+    width:90%;
+    max-width:400px;
+    background:#111827;
+    padding:30px;
+    border-radius:20px;
+}
+
+.login-box h1{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:2rem;
+}
+
+.login-box input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#1e293b;
+    color:white;
+    margin-bottom:15px;
+    outline:none;
+}
+
+.login-box button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#ec4899;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+}
+
+/* APP */
+
+#app{
+    display:none;
+}
+
+/* TOP BAR */
+
+.topbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    height:60px;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+    font-size:1.8rem;
+    font-weight:bold;
+}
+
+/* FEED */
+
+.feed{
+    height:100vh;
+    overflow-y:scroll;
+    scroll-snap-type:y mandatory;
+}
+
+.feed::-webkit-scrollbar{
+    display:none;
+}
+
+/* POST */
+
+.post{
+    position:relative;
+    height:100vh;
+    width:100%;
+    scroll-snap-align:start;
+    background:linear-gradient(to top,#000,#111827);
+}
+
+/* STORY CENTER */
+
+.post-content{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+}
+
+.story-text{
+    font-size:1.6rem;
+    line-height:1.8;
+    max-width:700px;
+    color:white;
+}
+
+.story-user{
+    margin-top:25px;
+    color:#aaa;
+    font-size:1rem;
+}
+
+/* ACTIONS */
+
+.actions{
+    position:absolute;
+    right:15px;
+    bottom:120px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    z-index:10;
+}
+
+.action{
+    text-align:center;
+    cursor:pointer;
+}
+
+.circle{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:#111827;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:1px solid #333;
+    font-size:1.7rem;
+}
+
+.action span{
+    display:block;
+    margin-top:5px;
+    font-size:0.9rem;
+}
+
+/* ADD BUTTON */
+
+.addBtn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:65px;
+    height:65px;
+    border:none;
+    border-radius:50%;
+    background:#ec4899;
+    color:white;
+    font-size:2rem;
+    cursor:pointer;
+    z-index:1000;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.modal-box{
+    width:90%;
+    max-width:500px;
+    background:#111827;
+    padding:25px;
+    border-radius:20px;
+}
+
+.modal-box h2{
+    margin-bottom:20px;
+}
+
+.modal-box textarea{
+    width:100%;
+    min-height:180px;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:#1e293b;
+    color:white;
+    resize:none;
+    outline:none;
+    margin-bottom:15px;
+}
+
+.modal-box button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#ec4899;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+}
+
+/* COMMENTS */
+
+.commentBox{
+    position:fixed;
+    left:0;
+    bottom:-100%;
+    width:100%;
+    height:70%;
+    background:#111827;
+    border-radius:25px 25px 0 0;
+    padding:20px;
+    transition:0.4s;
+    z-index:3000;
+    overflow-y:auto;
+}
+
+.commentBox.active{
+    bottom:0;
+}
+
+.commentTop{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.comment{
+    background:#1e293b;
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+.commentInput{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.commentInput input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#0f172a;
+    color:white;
+}
+
+.commentInput button{
+    padding:12px 18px;
+    border:none;
+    border-radius:12px;
+    background:#ec4899;
+    color:white;
+}
+
+.empty{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:#aaa;
+    font-size:1.2rem;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginPage">
+
+    <div class="login-box">
+
+        <h1>SadTok 💔</h1>
+
+        <input type="text"
+        id="loginName"
+        placeholder="Enter username">
+
+        <button onclick="login()">
+            Sign In
+        </button>
+
+    </div>
+
+</div>
+
+<!-- APP -->
+
+<div id="app">
+
+    <div class="topbar">
+        SadTok
+    </div>
+
+    <div class="feed" id="feed"></div>
+
+    <button class="addBtn"
+    onclick="openModal()">+</button>
+
+</div>
+
+<!-- CREATE POST -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <h2>Share Your Sad Story</h2>
+
+        <textarea id="storyInput"
+        placeholder="Write your feelings..."></textarea>
+
+        <button onclick="publishPost()">
+            Publish
+        </button>
+
+    </div>
+
+</div>
+
+<!-- COMMENTS -->
+
+<div class="commentBox" id="commentBox">
+
+    <div class="commentTop">
+
+        <h2>Comments</h2>
+
+        <h2 style="cursor:pointer"
+        onclick="closeComments()">✖</h2>
+
+    </div>
+
+    <div id="commentList"></div>
+
+    <div class="commentInput">
+
+        <input type="text"
+        id="commentInput"
+        placeholder="Write comment...">
+
+        <button onclick="sendComment()">
+            Send
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentUser = "";
+let currentPostId = null;
+
+const feed = document.getElementById("feed");
+
+/* AUTO LOGIN */
+
+window.onload = ()=>{
+
+    const savedUser =
+    localStorage.getItem("sadtok_user");
+
+    if(savedUser){
+
+        currentUser = savedUser;
+
+        document.getElementById("loginPage")
+        .style.display="none";
+
+        document.getElementById("app")
+        .style.display="block";
+
+        loadPosts();
+    }
+};
+
+/* LOGIN */
+
+function login(){
+
+    const name =
+    document.getElementById("loginName")
+    .value.trim();
+
+    if(name===""){
+
+        alert("Enter username");
+
+        return;
+    }
+
+    currentUser = name;
+
+    localStorage.setItem("sadtok_user",name);
+
+    document.getElementById("loginPage")
+    .style.display="none";
+
+    document.getElementById("app")
+    .style.display="block";
+
+    loadPosts();
+}
+
+/* OPEN MODAL */
+
+function openModal(){
+
+    document.getElementById("modal")
+    .style.display="flex";
+}
+
+/* CLOSE MODAL */
+
+window.onclick=(e)=>{
+
+    if(e.target.id==="modal"){
+
+        document.getElementById("modal")
+        .style.display="none";
+    }
+};
+
+/* PUBLISH */
+
+function publishPost(){
+
+    const text =
+    document.getElementById("storyInput")
+    .value.trim();
+
+    if(text===""){
+
+        alert("Write something");
+
+        return;
+    }
+
+    const post = {
+
+        id:Date.now(),
+
+        user:currentUser,
+
+        story:text,
+
+        sad:0,
+
+        sadUsers:[],
+
+        comments:[]
+    };
+
+    const posts =
+    JSON.parse(localStorage.getItem("sadtok_posts")) || [];
+
+    posts.push(post);
+
+    localStorage.setItem(
+    "sadtok_posts",
+    JSON.stringify(posts)
+    );
+
+    document.getElementById("storyInput")
+    .value="";
+
+    document.getElementById("modal")
+    .style.display="none";
+
+    loadPosts();
+}
+
+/* LOAD POSTS */
+
+function loadPosts(){
+
+    feed.innerHTML="";
+
+    const posts =
+    JSON.parse(localStorage.getItem("sadtok_posts")) || [];
+
+    if(posts.length===0){
+
+        feed.innerHTML=`
+        <div class="empty">
+            No sad stories yet 💔
+        </div>
+        `;
+
+        return;
+    }
+
+    posts.reverse().forEach(post=>{
+
+        const reacted =
+        post.sadUsers.includes(currentUser);
+
+        const div =
+        document.createElement("div");
+
+        div.className="post";
+
+        div.innerHTML=`
+
+        <div class="post-content">
+
+            <div class="story-text">
+                ${escapeHTML(post.story)}
+            </div>
+
+            <div class="story-user">
+                @${escapeHTML(post.user)}
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <div class="action"
+            onclick="sadReact(${post.id})">
+
+                <div class="circle">
+                    ${reacted ? "❤️‍🩹" : "💔"}
+                </div>
+
+                <span>${post.sad}</span>
+
+            </div>
+
+            <div class="action"
+            onclick="openComments(${post.id})">
+
+                <div class="circle">💬</div>
+
+                <span>${post.comments.length}</span>
+
+            </div>
+
+            <div class="action"
+            onclick="sharePost()">
+
+                <div class="circle">📤</div>
+
+                <span>Share</span>
+
+            </div>
+
+        </div>
+        `;
+
+        feed.appendChild(div);
+    });
+}
+
+/* ONE SAD REACTION */
+
+function sadReact(id){
+
+    const posts =
+    JSON.parse(localStorage.getItem("sadtok_posts")) || [];
+
+    const index =
+    posts.findIndex(p=>p.id===id);
+
+    const post = posts[index];
+
+    if(post.sadUsers.includes(currentUser)){
+
+        alert("You already reacted 💔");
+
+        return;
+    }
+
+    post.sad++;
+
+    post.sadUsers.push(currentUser);
+
+    localStorage.setItem(
+    "sadtok_posts",
+    JSON.stringify(posts)
+    );
+
+    loadPosts();
+}
+
+/* SHARE */
+
+function sharePost(){
+
+    navigator.clipboard.writeText(
+    window.location.href
+    );
+
+    alert("Link copied");
+}
+
+/* OPEN COMMENTS */
+
+function openComments(id){
+
+    currentPostId=id;
+
+    document.getElementById("commentBox")
+    .classList.add("active");
+
+    loadComments();
+}
+
+/* CLOSE COMMENTS */
+
+function closeComments(){
+
+    document.getElementById("commentBox")
+    .classList.remove("active");
+}
+
+/* LOAD COMMENTS */
+
+function loadComments(){
+
+    const posts =
+    JSON.parse(localStorage.getItem("sadtok_posts")) || [];
+
+    const post =
+    posts.find(p=>p.id===currentPostId);
+
+    const list =
+    document.getElementById("commentList");
+
+    list.innerHTML="";
+
+    if(post.comments.length===0){
+
+        list.innerHTML=`
+        <div style="
+        color:#aaa;
+        text-align:center;
+        ">
+            No comments yet
+        </div>
+        `;
+
+        return;
+    }
+
+    post.comments.forEach(c=>{
+
+        const div =
+        document.createElement("div");
+
+        div.className="comment";
+
+        div.innerHTML=
+        "<b>"+escapeHTML(c.user)+":</b> "
+        + escapeHTML(c.text);
+
+        list.appendChild(div);
+
+    });
+}
+
+/* SEND COMMENT */
+
+function sendComment(){
+
+    const text =
+    document.getElementById("commentInput")
+    .value.trim();
+
+    if(text==="") return;
+
+    const posts =
+    JSON.parse(localStorage.getItem("sadtok_posts")) || [];
+
+    const index =
+    posts.findIndex(p=>p.id===currentPostId);
+
+    posts[index].comments.push({
+
+        user:currentUser,
+
+        text:text
+    });
+
+    localStorage.setItem(
+    "sadtok_posts",
+    JSON.stringify(posts)
+    );
+
+    document.getElementById("commentInput")
+    .value="";
+
+    loadComments();
+
+    loadPosts();
+}
+
+/* SECURITY */
+
+function escapeHTML(str){
+
+    return str
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+
+</script>
+
+</body>
+</html>
